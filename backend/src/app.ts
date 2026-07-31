@@ -1,0 +1,25 @@
+import path from "node:path";
+import cookieParser from "cookie-parser";
+import cors from "cors";
+import express from "express";
+import helmet from "helmet";
+import { env } from "./config.js";
+import { errorHandler, notFound } from "./middleware/errors.js";
+import { authRouter } from "./routes/auth.js";
+import { postRouter } from "./routes/posts.js";
+import { uploadRouter } from "./routes/uploads.js";
+import { userRouter } from "./routes/users.js";
+
+export const app = express();
+app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
+app.use(cors({ origin: env.FRONTEND_URL, credentials: true }));
+app.use(express.json({ limit: "1mb" }));
+app.use(cookieParser());
+app.use("/uploads", express.static(path.resolve("uploads")));
+app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
+app.use("/api/auth", authRouter);
+app.use("/api/posts", postRouter);
+app.use("/api/users", userRouter);
+app.use("/api/uploads", uploadRouter);
+app.use(notFound);
+app.use(errorHandler);
