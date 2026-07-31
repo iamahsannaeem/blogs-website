@@ -11,7 +11,8 @@ const schema = z.object({
   ACCESS_TOKEN_TTL: z.string().default("15m"),
   REFRESH_TOKEN_DAYS: z.coerce.number().int().positive().default(7),
   SUPER_ADMIN_EMAIL: z.string().email().optional(),
-  SUPER_ADMIN_PASSWORD: z.string().min(8).optional()
+  SUPER_ADMIN_PASSWORD: z.string().min(8).optional(),
+  UPLOADTHING_TOKEN: z.string().min(1),
 });
 
 export const env = schema.parse(process.env);

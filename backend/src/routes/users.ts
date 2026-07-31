@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { desc, eq, ne } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "../db/index.js";
 import { users } from "../db/schema.js";

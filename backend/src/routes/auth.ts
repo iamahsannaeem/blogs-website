@@ -1,5 +1,5 @@
 import argon2 from "argon2";
-import { Router } from "express";
+import { Router, type Response } from "express";
 import { and, eq, gt } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "../db/index.js";
@@ -15,7 +15,7 @@ const cookieOptions = {
   maxAge: env.REFRESH_TOKEN_DAYS * 86_400_000, path: "/api/auth"
 };
 
-async function issueSession(res: Parameters<typeof authRouter.post>[1] extends never ? never : any, user: typeof users.$inferSelect) {
+async function issueSession(res: Response, user: typeof users.$inferSelect) {
   const accessToken = createAccessToken(user);
   const refreshToken = createRefreshToken(user);
   await db.insert(refreshTokens).values({

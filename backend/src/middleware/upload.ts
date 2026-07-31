@@ -1,15 +1,14 @@
-import path from "node:path";
 import multer from "multer";
 
-const storage = multer.diskStorage({
-  destination: path.resolve("uploads"),
-  filename: (_req, file, callback) => {
-    const safe = file.originalname.replace(/[^a-zA-Z0-9.-]/g, "-");
-    callback(null, `${Date.now()}-${crypto.randomUUID()}-${safe}`);
-  }
-});
+const ALLOWED_IMAGE_TYPES = new Set(["image/png", "image/jpeg"]);
+
 export const upload = multer({
-  storage,
-  limits: { fileSize: 5 * 1024 * 1024 },
-  fileFilter: (_req, file, callback) => callback(null, ["image/jpeg", "image/png", "image/webp", "image/gif"].includes(file.mimetype))
+  storage: multer.memoryStorage(),
+  limits: { files: 1, fileSize: 1024 * 1024 },
+  fileFilter: (_req, file, callback) => {
+    if (!ALLOWED_IMAGE_TYPES.has(file.mimetype)) {
+      return callback(new multer.MulterError("LIMIT_UNEXPECTED_FILE", "image"));
+    }
+    callback(null, true);
+  },
 });
